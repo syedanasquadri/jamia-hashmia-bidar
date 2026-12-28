@@ -38,8 +38,8 @@
   }
 
   // Playing one video with sound pauses the others
-  const films = [...document.querySelectorAll('video[controls]')];
-  films.forEach((v) => v.addEventListener('play', () => films.forEach((o) => o !== v && o.pause())));
+  const players = [...document.querySelectorAll('video[controls]')];
+  players.forEach((v) => v.addEventListener('play', () => players.forEach((o) => o !== v && o.pause())));
 
   // Photo strip arrows
   document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {

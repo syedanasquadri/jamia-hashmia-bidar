@@ -8,15 +8,18 @@
 @font-face{font-family:Amiri;font-weight:700;font-display:swap;src:url(../fonts/amiri-arabic-700-normal.woff2) format("woff2")}
 
 :root{color-scheme:light;--wall:#a8dcd3;--wall-soft:#dff2ee;--trim:#a9c235;--green:#1c4029;--sign:#20222e;--letter:#eef0a0;--red:#a92c1c;--paper:#fff;--ink:#18231d;--display:Alegreya,Georgia,serif;--body:"Alegreya Sans","Segoe UI",sans-serif}
+/* One type scale for the whole page. Change sizes here, not in the sections */
+:root{--t-hero:clamp(2.6rem,1.7rem + 3.7vw,4.5rem);--t-h2:clamp(2.1rem,1.65rem + 1.9vw,3.25rem);--t-h3:clamp(1.5rem,1.4rem + .4vw,1.75rem);--t-lead:clamp(1.25rem,1.18rem + .3vw,1.45rem);--t-body:clamp(1.15rem,1.12rem + .15vw,1.25rem);--t-small:1.1rem}
+:root[lang=ur]{--t-hero:clamp(2rem,1.3rem + 2.9vw,3.5rem);--t-h2:clamp(1.7rem,1.3rem + 1.6vw,2.65rem);--t-h3:clamp(1.35rem,1.25rem + .4vw,1.6rem);--t-lead:clamp(1.2rem,1.13rem + .3vw,1.4rem);--t-body:clamp(1.08rem,1.03rem + .2vw,1.2rem);--t-small:1.05rem;--display:Nastaliq,Alegreya,serif;--body:Nastaliq,"Alegreya Sans",sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1.1875rem/1.5 var(--body);font-variant-numeric:lining-nums;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--t-body)/1.5 var(--body);font-variant-numeric:lining-nums;overflow-x:clip}
 img,video{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,dl,dd,ol,ul,figure,blockquote{margin:0;padding:0}
 h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.05;text-wrap:balance}
-h1{font-size:clamp(2.6rem,5vw,4.4rem);letter-spacing:-.015em}
-h2{font-size:clamp(2.1rem,3.8vw,3.2rem);letter-spacing:-.01em}
-h3{font-size:1.6rem;line-height:1.15}
+h1{font-size:var(--t-hero);letter-spacing:-.015em}
+h2{font-size:var(--t-h2);letter-spacing:-.01em}
+h3{font-size:var(--t-h3);line-height:1.15}
 p{max-width:58ch;text-wrap:pretty}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -32,20 +35,20 @@ button{font:inherit;cursor:pointer}
 
 /* Header */
 .top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px max(20px,(100% - 1240px)/2);background:var(--paper);border-bottom:5px solid var(--trim)}
-.brand{display:flex;align-items:center;gap:10px;font:800 1.35rem/1.1 var(--display);text-decoration:none;color:var(--green);margin-inline-end:auto}
-.brand img{height:44px;width:auto}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:var(--t-lead);line-height:1.1;text-decoration:none;color:var(--green);margin-inline-end:auto}
+.brand img{height:44px;width:auto;flex:none}.top .btn,.top .plain{flex:none}
 #menu{display:flex;gap:4px}
 #menu a{padding:10px;text-decoration:none}#menu a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-#lang{font-family:Nastaliq,serif;line-height:1.9}
+#lang{font-family:Nastaliq,serif;font-size:var(--t-small);line-height:1.5;padding-bottom:10px}
 #burger{display:none;font-weight:700}
 
 /* Hero: the verandah, redrawn, with real footage inside the arches */
 .hero{background:var(--wall);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(24px,4vw,64px);align-items:end;padding-inline:max(20px,(100% - 1240px)/2);position:relative;overflow:hidden}
 .intro{align-self:center;padding-block:48px;display:grid;gap:24px}
-.intro h1{color:var(--green)}.intro p{font-size:1.3rem}
+.intro h1{color:var(--green)}.intro p{font-size:var(--t-lead)}.intro .acts{font-size:var(--t-body)}
 .arcade{padding-top:28px}
 .sign{width:88%;margin:0 auto 10px;position:relative;z-index:2;background:var(--sign);color:var(--letter);border:4px solid #b98b45;display:flex;align-items:center;justify-content:space-around;gap:16px;padding:10px 20px}
-.sign b{font:800 clamp(1.1rem,2.3vw,2rem)/.98 var(--display);letter-spacing:.03em}
+.sign b{font:800 clamp(1.1rem,2.3vw,2rem)/.98 Alegreya,serif;letter-spacing:.03em}
 .sign span{font:700 clamp(1.5rem,3.2vw,2.8rem)/2 Nastaliq,serif;white-space:nowrap}
 .arches{display:grid;grid-template-columns:1fr 1.16fr 1fr;align-items:end;gap:clamp(10px,1.4vw,20px)}
 .arch{aspect-ratio:10/19;background:var(--trim);clip-path:url(#arch);padding:clamp(7px,.9vw,13px) clamp(7px,.9vw,13px) 0}
@@ -58,15 +61,15 @@ button{font:inherit;cursor:pointer}
 .story h2{color:var(--green)}
 #caps{display:grid;grid-template-columns:repeat(20,1fr);gap:10px 6px;fill:var(--green)}
 #caps svg{width:100%;aspect-ratio:3/2}#caps .first{fill:var(--red)}
-.caps figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:20px;font:800 1.45rem/1.2 var(--display);color:var(--green)}
+.caps figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:20px;font-family:var(--display);font-weight:800;font-size:var(--t-h3);line-height:1.2;color:var(--green)}
 .caps .red{color:var(--red)}
 
 .founder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--green);color:#fff}
 .founder img{width:100%;height:100%;max-height:600px;object-fit:cover;object-position:50% 20%}
-.founder blockquote{align-self:center;padding:48px clamp(24px,5vw,80px);display:grid;gap:14px;font-size:1.35rem}
+.founder blockquote{align-self:center;padding:48px clamp(24px,5vw,80px);display:grid;gap:12px;font-size:var(--t-lead)}
 .hadith{font:700 clamp(2rem,3.6vw,3.3rem)/1.7 Amiri,serif;color:var(--letter);text-align:start}
-.founder footer{opacity:.85;font-size:1.1rem}
-.who{margin-top:18px;padding-top:18px;border-top:2px solid var(--trim);font-size:1.15rem;font-weight:700}
+.founder footer,.role{font-size:var(--t-body);opacity:.88}
+.who{margin-top:18px;padding-top:18px;border-top:2px solid var(--trim);font-family:var(--display);font-size:var(--t-h3);font-weight:800;line-height:1.2}
 
 /* Study */
 .study{background:var(--wall-soft);padding-block:clamp(64px,9vw,120px)}
@@ -74,11 +77,11 @@ button{font:inherit;cursor:pointer}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
 .two img{width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:10px solid var(--trim)}
 .deen dl{margin-top:26px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 26px}
-.deen dt{font:800 1.6rem/1.15 var(--display);color:var(--green)}
+.deen dt{font-family:var(--display);font-weight:800;font-size:var(--t-h3);line-height:1.15;color:var(--green)}
 .school h3{margin:26px 0 12px;color:var(--green)}
 .school ol{list-style:none;margin-block:22px;display:grid;grid-template-columns:1fr 1fr;background:var(--green);color:#fff}
 .school li{padding:18px 20px}.school li+li{border-inline-start:2px solid var(--trim)}
-.school b{display:block;font:800 1.3rem/1.2 var(--display);color:var(--letter);margin-bottom:6px}
+.school b{display:block;font-family:var(--display);font-weight:800;font-size:var(--t-lead);line-height:1.2;color:var(--letter);margin-bottom:6px}
 
 /* Day: photos laid along the red dining cloth */
 .life{background:var(--red);color:#fff;padding-block:clamp(56px,7vw,96px)}
@@ -103,9 +106,9 @@ button{font:inherit;cursor:pointer}
 .reel video{width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
 .reel figcaption{margin-top:10px}
 
-.film{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(64px,8vw,110px)}
-.film h2{color:var(--green);margin-bottom:16px}
-.film video{width:100%;aspect-ratio:16/9;background:#000}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px);align-items:center;padding-block:clamp(64px,8vw,110px)}
+.watch h2{color:var(--green);margin-bottom:16px}
+.watch video{width:100%;aspect-ratio:16/9;background:#000}
 
 /* Support */
 .support{background:var(--trim)}
@@ -113,36 +116,32 @@ button{font:inherit;cursor:pointer}
 .support h2{margin-bottom:16px}
 .bank{margin-top:28px;border-top:2px solid var(--ink)}
 .bank div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;border-bottom:1px solid #18231d66;min-height:58px}
-/* Plain digits here, so 0 is never mistaken for the letter o */
 
-.bank dd span{font-family:"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:.01em}
-.bank dd{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;font-size:1.3rem;overflow-wrap:anywhere}
-.bank button{flex:none;white-space:nowrap;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;font-size:1.05rem;font-weight:700}
+.bank dd span{font-family:"Alegreya Sans",sans-serif;font-size:var(--t-lead);letter-spacing:.02em;white-space:nowrap}
+.bank dd{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700}
+.bank button{flex:none;white-space:nowrap;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:none;font-size:var(--t-small);font-weight:700}
 .bank button:hover{background:var(--ink);color:#fff}
 #copied{min-height:1.6em;margin-top:10px;font-weight:700}
 .qr{background:#fff;padding:22px;max-width:380px;justify-self:end}
-.qr img{width:100%}.qr figcaption{margin-top:12px;font-size:1.1rem}
+.qr img{width:100%}.qr figcaption{margin-top:12px;font-size:var(--t-small)}
 
 /* Contact */
 .contact{background:var(--wall)}
 .contact .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(64px,8vw,110px)}
 .contact .grid>div{display:grid;gap:20px;justify-items:start}
 .contact h2{color:var(--green)}
-.phone{font:800 clamp(2.2rem,4.6vw,3.8rem)/1.1 var(--display);color:var(--red);text-decoration-thickness:3px;text-underline-offset:8px;white-space:nowrap;font-variant-numeric:lining-nums}
+.phone{font-family:Alegreya,serif;font-weight:800;font-size:var(--t-h2);line-height:1.1;color:var(--red);text-decoration-thickness:3px;text-underline-offset:8px;white-space:nowrap;font-variant-numeric:lining-nums}
 address{font-style:normal;max-width:36ch}
 .contact figure img{width:100%}.contact figcaption{margin-top:10px}
 .foot{background:var(--sign);color:#fff;border-top:12px solid var(--red)}
 .foot .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;padding-block:28px}
+.insta{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-family:"Alegreya Sans",sans-serif;font-weight:700}
 .footname{font:700 1.8rem/2 Nastaliq,serif;color:var(--letter)}
 
 /* Urdu: Nastaliq needs much taller lines */
-[lang=ur] body{font-family:Nastaliq,serif;font-size:1.05rem;line-height:2.15}
-[lang=ur] :is(h1,h2,h3,dt,b,.brand,.caps figcaption){font-family:Nastaliq,serif;font-weight:700;letter-spacing:0;line-height:1.95}
-[lang=ur] h1{font-size:clamp(1.9rem,3.6vw,3.1rem)}[lang=ur] h2{font-size:clamp(1.6rem,2.8vw,2.4rem)}[lang=ur] h3{font-size:1.3rem}
-[lang=ur] .intro p{font-size:1.15rem}[lang=ur] .brand{font-size:1.1rem}[lang=ur] .deen dt{font-size:1.3rem}[lang=ur] .caps figcaption{font-size:1.15rem}
-[lang=ur] .sign b{font-family:var(--display);line-height:.98;font-weight:800}
-[lang=ur] #lang{font-family:var(--body)}
-[lang=ur] .founder blockquote,[lang=ur] .bank dd{font-size:1.15rem}
+[lang=ur] body{line-height:2.1}
+[lang=ur] :is(h1,h2,h3,dt,.brand,.who,.school b,.caps figcaption){font-weight:700;letter-spacing:0;line-height:1.9}
+[lang=ur] #lang{font-family:"Alegreya Sans",sans-serif;padding-bottom:0}
 [lang=ur] .bank dd span{line-height:1.4}
 
 @media(max-width:1000px){
@@ -152,16 +151,20 @@ address{font-style:normal;max-width:36ch}
   .dastar .grid{grid-template-columns:1fr 1fr}.dastar .grid>div{grid-column:1/-1}
 }
 @media(max-width:760px){
-  body{font-size:1.125rem}
-  .hero,.story,.founder,.two,.film,.support .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
-  .hero{gap:0}.intro{padding-block:36px 8px;gap:18px}.intro p{font-size:1.2rem}
+  .hero,.story,.founder,.two,.watch,.support .grid,.contact .grid{grid-template-columns:minmax(0,1fr)}
+  .hero{gap:0}.intro{padding-block:36px 8px;gap:18px}
   .sign{width:94%}
-  .top{gap:4px}.brand{font-size:1.1rem}.brand img{height:36px}.btn.small{padding-inline:14px}
+  .top{gap:4px}.brand{gap:8px}.brand img{height:40px}.city{display:none}.btn.small{padding-inline:14px}
   #caps{grid-template-columns:repeat(10,1fr);gap:8px}
   .founder img{max-height:380px}
   .qr{justify-self:center}
-  .bank div{grid-template-columns:84px minmax(0,1fr)}.bank dd{font-size:1rem}.bank button{padding-inline:12px}
+  .caps figcaption{font-size:var(--t-lead)}
+  .bank div{grid-template-columns:minmax(0,1fr);gap:0;padding-block:10px;position:relative}.bank dt{font-size:var(--t-small)}
+  .bank button{position:absolute;inset-inline-end:0;top:50%;translate:0 -50%}
+  .dastar ul{margin-bottom:12px}
   .lifehead{grid-template-columns:1fr}.arrows{display:none}
 }
-@media(max-width:400px){.brand span{max-width:7.5em}.dastar .grid{gap:16px}.school ol{grid-template-columns:1fr}.school li+li{border-inline-start:0;border-top:2px solid var(--trim)}}
+@media(min-width:761px) and (max-width:1000px){:root{--t-hero:3rem}:root[lang=ur]{--t-hero:2.4rem}}
+@media(max-width:359px){.top .btn{display:none}}
+@media(max-width:400px){.dastar .grid{gap:16px}.school ol{grid-template-columns:1fr}.school li+li{border-inline-start:0;border-top:2px solid var(--trim)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
